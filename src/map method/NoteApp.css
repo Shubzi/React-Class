@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:wght@600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f0f2f5;
+  --surface: #ffffff;
+  --surface-2: #f8f9fb;
+  --border: #e2e5ea;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --accent: #3b5bdb;
+  --accent-hover: #2f4ac0;
+  --edit-bg: #fff7ed;
+  --edit-color: #c05621;
+  --edit-hover-bg: #feecdc;
+  --edit-border: #fed7aa;
+  --delete-bg: #fff1f2;
+  --delete-color: #be123c;
+  --delete-hover-bg: #ffe4e6;
+  --delete-border: #fecdd3;
+  --modal-add: #dcfce7;
+  --modal-add-color: #166534;
+  --modal-del: #fee2e2;
+  --modal-del-color: #991b1b;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-hover: 0 4px 12px rgba(0,0,0,0.10), 0 8px 28px rgba(0,0,0,0.08);
+}
+
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+/* ── App Shell ── */
+.note-app {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.note-app > h1 {
+  font-family: 'Lora', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 28px;
+  letter-spacing: -0.02em;
+}
+
+/* ── Toast Modal ── */
+.modal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 0 auto 20px auto;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  animation: slideDown 0.25s ease;
+}
+
+.modal.add {
+  background: var(--modal-add);
+  color: var(--modal-add-color);
+  border: 1px solid #bbf7d0;
+}
+
+.modal.del {
+  background: var(--modal-del);
+  color: var(--modal-del-color);
+  border: 1px solid #fecaca;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Form Card ── */
+form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+form input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--surface-2);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+form input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59,91,219,0.12);
+  background: #fff;
+}
+
+form input[type="text"]::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background: var(--surface-2);
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59,91,219,0.12);
+  background: #fff;
+}
+
+input[type="submit"]#btn {
+  align-self: flex-end;
+  padding: 11px 28px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(59,91,219,0.25);
+  letter-spacing: 0.01em;
+}
+
+input[type="submit"]#btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(59,91,219,0.35);
+}
+
+input[type="submit"]#btn:active {
+  transform: translateY(0);
+}
+
+/* ── Notes Grid ── */
+.notes-grid {
+  display: grid;
+  gap: 16px;
+}
+
+/* ── Note Card ── */
+article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+  transition: box-shadow 0.22s, transform 0.22s;
+  position: relative;
+}
+
+article:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+article p:first-child {
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+article p:nth-child(2) {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  margin-bottom: 16px;
+}
+
+/* ── Icon Buttons ── */
+article > div {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+article > div button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border: 1.5px solid transparent;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, transform 0.15s;
+  position: static;
+  box-shadow: none;
+}
+
+article > div button:first-child {
+  background: var(--edit-bg);
+  color: var(--edit-color);
+  border-color: var(--edit-border);
+}
+
+article > div button:first-child:hover {
+  background: var(--edit-hover-bg);
+  transform: translateY(-1px);
+}
+
+article > div button:last-child {
+  background: var(--delete-bg);
+  color: var(--delete-color);
+  border-color: var(--delete-border);
+}
+
+article > div button:last-child:hover {
+  background: var(--delete-hover-bg);
+  transform: translateY(-1px);
+}
+
+article > div button svg {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ── Empty State ── */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.empty-state span {
+  display: block;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}

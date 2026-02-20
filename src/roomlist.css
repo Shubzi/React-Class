@@ -1,0 +1,22 @@
+/* *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+} */
+section{
+    background-color: bisque;
+}
+.box{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+img{
+    width: 350px;
+    height: 350px;
+    border-radius: 20px;
+}
+.single-box{
+    background-color: white;
+    border-radius: 20px;
+}

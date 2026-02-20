@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>This is a map method</h1>
+</body>
+<script>
+    // Example of map method in JavaScript e.g 1
+
+    const numbers = [2, 4, 6, 8, 10];
+    const squares = numbers.map(square)
+    const divided = numbers.map(divide)
+
+    console.log(squares);
+    console.log(divided);
+    
+
+    function square(element){
+        return Math.pow(element, 3) 
+    }
+
+    function divide(element){
+        return element / 5;
+    }
+
+    // Example of map method in JavaScript e.g 2
+
+    const students = ["Spongbob", "Patrick", "Sandy", "Mr. Krabs", "Squidward"];
+    const studentsUppercase = students.map(Uppercase);
+    const studentsLowercase = students.map(Lowercase);
+
+    console.log(studentsUppercase);
+    console.log(studentsLowercase);
+    
+
+    function Uppercase(element){
+        return element.toUpperCase()
+    }
+
+    function Lowercase(element){
+        return element.toLowerCase()
+    }
+
+    // example of map method in JavaScript e.g 3
+
+    const dates = ["2024-01-10", "2025-11-14", "2026-03-17", "1993-07-04", "2000-10-31"];
+    const formattedDates = dates.map(formatDates);
+    console.log(formattedDates);
+
+    function formatDates(element){
+        const parts = element.split("-");
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+</script>
+</html>
